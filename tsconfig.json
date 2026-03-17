@@ -1,0 +1,12 @@
+{
+  "extends": "fastify-tsconfig",
+  "compilerOptions": {
+    "outDir": "dist",
+    "sourceMap": true, // Purpose: Debugging. Translation map for JS and TS files.
+    "moduleResolution": "NodeNext", // Purpose: Lookup. In ESM, you must include file extensions in your imports (e.g., import { user } from './user.js'). NodeNext enforces this rule.
+    "module": "NodeNext", // Purpose: Output. If set to CommonJS, TS converts your import to require(). If NodeNext, it keeps them as import
+    "target": "ES2022", // Purpose: Features. Sets which version of JS features (like async/await or #private fields) are kept as-is vs. downgraded.
+    "esModuleInterop": true // Purpose: Interoperability Bridge. One problem you'll face is using older libraries that only support CommonJS inside your new ESM Fastify app.TypeScript handles this with esModuleInterop: true. Internally, it creates a small "helper" function that wraps the CJS library so you can import it using standard syntax. 
+  },
+  "include": ["src/**/*.ts"]
+}
